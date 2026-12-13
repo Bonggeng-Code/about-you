@@ -1086,71 +1086,7 @@
       color: var(--blush);
     }
 
-    /* ==========================================================================
-       7B. FLOATING BACKGROUND LOOP PILL (happier · Loop di Pojok Kanan Atas)
-       ========================================================================== */
-    .bgm-floating-pill {
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      z-index: 40;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-height: 44px;
-      padding: 0.35rem 0.5rem 0.35rem 0.85rem;
-      background-color: rgba(29, 17, 26, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(243, 214, 223, 0.18);
-      border-radius: 999px;
-      color: var(--blush);
-      box-shadow: 0 10px 26px rgba(5, 2, 5, 0.48);
-    }
-
-    .bgm-status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--muted);
-      flex-shrink: 0;
-      transition: background-color 240ms ease;
-    }
-
-    .bgm-floating-pill.is-playing .bgm-status-dot {
-      background-color: var(--rose);
-    }
-
-    .bgm-pill-label {
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: var(--blush);
-      white-space: nowrap;
-    }
-
-    .bgm-pill-toggle {
-      min-width: 44px;
-      min-height: 34px;
-      padding: 0 0.65rem;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 143, 168, 0.35);
-      background-color: rgba(85, 40, 61, 0.45);
-      color: var(--blush);
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 200ms ease, border-color 200ms ease;
-    }
-
-    .bgm-pill-toggle:hover {
-      background-color: var(--rose);
-      border-color: var(--rose);
-      color: var(--ink);
-    }
-
+ 
     /* ==========================================================================
        7C. FLOATING TIMER PILL & EXPIRED OVERLAY (Drama Effect)
        ========================================================================== */
@@ -1406,20 +1342,6 @@
   <!-- Audio Latar Otomatis Berulang (Memanggil file MP3 dari folder assets) -->
   <audio id="happier-bgm" src="assets/lagu-latar.mp4" loop autoplay preload="auto"></audio>
 
-  <!-- Kontrol Mengambang Minimal untuk Loop Latar "happier" -->
-  <div class="bgm-floating-pill" id="bgmFloatingPill" role="region" aria-label="Kontrol musik latar">
-    <span class="bgm-status-dot" aria-hidden="true"></span>
-    <span class="bgm-pill-label" id="bgmPillStatus">happier · Loop</span>
-    <button
-      type="button"
-      class="bgm-pill-toggle"
-      id="bgmToggleBtn"
-      aria-pressed="false"
-      aria-label="Putar atau bisukan musik latar happier"
-    >
-      Putar
-    </button>
-  </div>
 
   <!-- ========================================================================
        SECTION A: OPENING — Amplop yang Menunggu Dibuka (100svh)
@@ -1754,21 +1676,6 @@
       let happierStarted = false;
       let happierUserMuted = false;
       let happierDuckTimer = null;
-
-      function updateBgmPillUI(isPlaying) {
-        if (!bgmFloatingPill || !bgmPillStatus || !bgmToggleBtn) return;
-        if (isPlaying) {
-          bgmFloatingPill.classList.add('is-playing');
-          bgmPillStatus.textContent = 'happier · Loop';
-          bgmToggleBtn.textContent = 'Jeda';
-          bgmToggleBtn.setAttribute('aria-pressed', 'true');
-        } else {
-          bgmFloatingPill.classList.remove('is-playing');
-          bgmPillStatus.textContent = 'happier · Dijeda';
-          bgmToggleBtn.textContent = 'Putar';
-          bgmToggleBtn.setAttribute('aria-pressed', 'false');
-        }
-      }
 
       function fadeHappierVolume(targetVol, onComplete) {
         if (!happierAudio) return;
